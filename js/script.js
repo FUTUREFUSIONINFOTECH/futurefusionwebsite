@@ -46,22 +46,37 @@ filterButtons.forEach(button => {
   });
 });
 
-// Contact Form Submission Handling
-const contactForm = document.getElementById('contactForm');
-const formSuccess = document.getElementById('formSuccess');
+// Enquiry forms open the visitor's email application with the completed details.
+function connectMailForm(formId, successId, subject, fields) {
+  const form = document.getElementById(formId);
+  const success = document.getElementById(successId);
+  if (!form) return;
 
-if (contactForm) {
-  contactForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (formSuccess) {
-      formSuccess.style.display = 'block';
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const body = fields.map(([label, key]) => `${label}: ${data.get(key) || 'Not provided'}`).join('\\n');
+    const mailto = `mailto:futurefusioninfotech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (success) {
+      success.textContent = 'Your email application will open with the enquiry details. Please send the email to complete your enquiry.';
+      success.style.display = 'block';
     }
-    this.reset();
-    setTimeout(() => {
-      if (formSuccess) formSuccess.style.display = 'none';
-    }, 6000);
+    window.location.href = mailto;
   });
 }
+
+connectMailForm('contactForm', 'formSuccess', 'Website Enquiry - Future Fusion Info Tech', [
+  ['Name', 'name'], ['Phone', 'phone'], ['Email', 'email'],
+  ['Service / Interest', 'serviceSelect'], ['Message', 'message']
+]);
+
+connectMailForm('businessEnquiryForm', 'businessFormSuccess', 'Business Opportunity Enquiry - Future Fusion Info Tech', [
+  ['Name', 'name'], ['Email', 'email'], ['Contact Number', 'phone'],
+  ['Business Opportunity', 'opportunityType'], ['Preferred Involvement', 'participationType'],
+  ['Current Designation', 'currentRole'], ['Current Work / Industry', 'workArea'],
+  ['Technical Knowledge', 'technicalLevel'], ['Additional Details', 'details']
+]);
 
 // Active Navigation Highlight on Scroll
 const sections = document.querySelectorAll('section[id]');
@@ -81,35 +96,3 @@ window.addEventListener('scroll', () => {
     }
   });
 });
-
-
-// Demo Projects Category Filter
-(() => {
-  const filterButtons = document.querySelectorAll('.demo-filter-btn');
-  const projectCards = document.querySelectorAll('.demo-project-card');
-
-  if (!filterButtons.length || !projectCards.length) return;
-
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      filterButtons.forEach((item) => {
-        item.classList.remove('active');
-        item.setAttribute('aria-pressed', 'false');
-      });
-
-      button.classList.add('active');
-      button.setAttribute('aria-pressed', 'true');
-
-      const selectedCategory = button.dataset.demoFilter;
-
-      projectCards.forEach((card) => {
-        const cardCategories = (card.dataset.demoCategory || '').split(/\s+/);
-        const matches = selectedCategory === 'all' ||
-          cardCategories.includes(selectedCategory);
-        card.hidden = !matches;
-      });
-    });
-
-    button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
-  });
-})();

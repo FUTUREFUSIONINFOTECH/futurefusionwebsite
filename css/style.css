@@ -970,7 +970,7 @@ section {
 
 .contact-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
   padding: 22px;
   background: var(--bg-light);
@@ -1305,224 +1305,28 @@ section {
 }
 
 
-/* =========================================================
-   Demo Projects Portfolio
-   ========================================================= */
-.demo-projects-section {
-  background: #f4f8fd;
-  position: relative;
-  overflow: hidden;
-}
-.demo-project-intro {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  max-width: 760px;
-  margin: -18px auto 34px;
-  padding: 20px 24px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-.demo-project-intro-icon {
-  width: 54px;
-  height: 54px;
-  min-width: 54px;
-  display: grid;
-  place-items: center;
-  border-radius: 15px;
-  color: #fff;
-  font-size: 1.35rem;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-}
-.demo-project-intro h3 {
-  color: var(--dark);
-  font-size: 1.08rem;
-  margin-bottom: 3px;
-}
-.demo-project-intro p {
-  color: var(--text-muted);
-  font-size: .92rem;
-}
-.demo-project-filters {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
-}
-.demo-filter-btn {
-  border: 1px solid #d8e2ef;
-  border-radius: 50px;
-  padding: 10px 19px;
-  color: #334155;
-  background: #fff;
-  font: inherit;
-  font-size: .88rem;
-  font-weight: 650;
-  cursor: pointer;
-  transition: var(--transition);
-}
-.demo-filter-btn:hover,
-.demo-filter-btn.active {
-  color: #fff;
-  background: var(--primary);
-  border-color: var(--primary);
-  box-shadow: 0 5px 14px rgba(11,61,145,.18);
-}
-.demo-project-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-.demo-project-card {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-}
-.demo-project-card[hidden] { display: none !important; }
-.demo-project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-lg);
-  border-color: #b8cce8;
-}
-.demo-project-visual {
-  height: 178px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  overflow: hidden;
-}
-.demo-project-visual::after {
-  content: '';
-  position: absolute;
-  width: 190px;
-  height: 190px;
-  right: -45px;
-  bottom: -115px;
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: 50%;
-  box-shadow: 0 0 0 24px rgba(255,255,255,.06), 0 0 0 48px rgba(255,255,255,.04);
-}
-.demo-project-visual > i {
-  font-size: 3.35rem;
-  filter: drop-shadow(0 8px 12px rgba(0,0,0,.18));
-}
-.demo-visual-purple { background: linear-gradient(135deg,#4338ca,#7c3aed); }
-.demo-visual-orange { background: linear-gradient(135deg,#c2410c,#f59e0b); }
-.demo-visual-green { background: linear-gradient(135deg,#047857,#14b8a6); }
-.demo-visual-blue { background: linear-gradient(135deg,#075985,#0ea5e9); }
-.demo-visual-indigo { background: linear-gradient(135deg,#312e81,#6366f1); }
-.demo-project-type {
-  position: absolute;
-  top: 15px;
-  left: 16px;
-  z-index: 1;
-  padding: 6px 11px;
-  border: 1px solid rgba(255,255,255,.28);
-  border-radius: 50px;
-  background: rgba(15,23,42,.2);
-  font-size: .73rem;
-  font-weight: 650;
-}
-.demo-project-number {
-  position: absolute;
-  right: 17px;
-  top: 13px;
-  color: rgba(255,255,255,.7);
-  font-size: .78rem;
-  font-weight: 700;
-}
-.demo-project-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 21px;
-}
-.demo-project-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: var(--text-muted);
-  font-size: .73rem;
-  font-weight: 650;
-}
-.demo-status-live, .demo-status-pending {
-  white-space: nowrap;
-  font-size: .7rem;
-}
-.demo-status-live { color: #15803d; }
-.demo-status-live i { font-size: .48rem; margin-right: 4px; }
-.demo-status-pending { color: #a16207; }
-.demo-project-content h3 {
-  color: var(--dark);
-  font-size: 1.08rem;
-  margin-bottom: 9px;
-}
-.demo-project-content p {
-  flex: 1;
-  color: var(--text-muted);
-  font-size: .88rem;
-  line-height: 1.65;
-  margin-bottom: 20px;
-}
-.demo-project-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 12px 15px;
-  border-radius: 9px;
-  color: #fff;
-  background: var(--primary);
-  font-size: .88rem;
-  font-weight: 700;
-  transition: var(--transition);
-}
-a.demo-project-link:hover {
-  color: #fff;
-  background: var(--primary-dark);
-  transform: translateY(-2px);
-}
-.demo-link-disabled {
-  color: #64748b;
-  background: #eef2f7;
-  cursor: not-allowed;
-}
-.demo-project-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  margin-top: 42px;
-}
-.demo-project-footer p {
-  color: var(--dark);
-  font-weight: 700;
-}
-@media (max-width: 950px) {
-  .demo-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .demo-projects-section { padding: 64px 0; }
-  .demo-project-grid { grid-template-columns: 1fr; gap: 18px; }
-  .demo-project-intro { align-items: flex-start; padding: 17px; margin-top: -10px; }
-  .demo-project-filters { justify-content: flex-start; gap: 8px; }
-  .demo-filter-btn { padding: 9px 14px; font-size: .82rem; }
-  .demo-project-visual { height: 155px; }
-  .demo-project-content { padding: 18px; }
-  .demo-project-meta { flex-wrap: wrap; }
-  .demo-project-footer { flex-direction: column; gap: 12px; }
-}
+/* Careers & Business Opportunities */
+.project-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin: 0 auto; }
+.careers-section { background: var(--bg-light); }
+.careers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.career-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 26px; box-shadow: var(--shadow-sm); transition: var(--transition); }
+.career-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+.career-icon, .business-intro-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: var(--primary-light); color: var(--primary); font-size: 1.35rem; margin-bottom: 18px; }
+.career-card h3 { color: var(--dark); font-size: 1.08rem; margin-bottom: 8px; }
+.career-card p { color: var(--text-muted); font-size: .92rem; margin-bottom: 16px; }
+.opening-status { display: inline-block; padding: 6px 11px; border-radius: 30px; color: var(--primary); background: var(--primary-light); font-size: .78rem; font-weight: 700; }
+.careers-note { text-align: center; margin-top: 28px; color: var(--text-muted); }
+.careers-note a { color: var(--primary); font-weight: 700; }
+.business-opportunities-section { background: var(--white); }
+.business-form-wrap { display: grid; grid-template-columns: .75fr 1.5fr; gap: 34px; align-items: start; }
+.business-intro { background: linear-gradient(145deg, var(--dark), var(--primary-dark)); color: var(--white); border-radius: var(--radius-lg); padding: 34px; }
+.business-intro h3 { font-size: 1.45rem; margin-bottom: 12px; }
+.business-intro p { color: #dbeafe; margin-bottom: 24px; }
+.business-intro ul { display: grid; gap: 14px; }
+.business-intro li { display: flex; gap: 10px; color: #e2e8f0; font-size: .92rem; }
+.business-intro li i { color: var(--accent-bright); margin-top: 4px; }
+.business-intro-icon { background: rgba(255,255,255,.14); color: var(--accent-bright); }
+.topbar-left a { color: inherit; }
+.topbar-left a:hover { color: var(--accent-bright); }
+@media (max-width: 900px) { .careers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .business-form-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .careers-grid, .project-milestones { grid-template-columns: 1fr; } .business-intro, .contact-form-box { padding: 24px; } }
