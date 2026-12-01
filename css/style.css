@@ -203,6 +203,24 @@ header {
     object-fit: contain;
     display: block;
 }
+/* Fix header logo size */
+.nav-container .logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 160px;
+    height: 60px;
+    overflow: hidden;
+}
+
+.nav-container .logo-image {
+    display: block;
+    width: 150px !important;
+    height: 55px !important;
+    max-width: 150px !important;
+    max-height: 55px !important;
+    object-fit: contain;
+}
 
 .brand-name {
   font-size: 1.35rem;
@@ -1236,9 +1254,16 @@ section {
 }
 
 @media (max-width: 768px) {
-      .logo-image {
-        width: 125px;
-        height: 42px;
+  .nav-container .logo {
+        width: 130px;
+        height: 50px;
+    }
+
+    .nav-container .logo-image {
+        width: 125px !important;
+        height: 45px !important;
+        max-width: 125px !important;
+        max-height: 45px !important;
     }
   .topbar {
     display: none;
