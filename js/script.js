@@ -46,37 +46,7 @@ filterButtons.forEach(button => {
   });
 });
 
-// Enquiry forms open the visitor's email application with the completed details.
-function connectMailForm(formId, successId, subject, fields) {
-  const form = document.getElementById(formId);
-  const success = document.getElementById(successId);
-  if (!form) return;
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const body = fields.map(([label, key]) => `${label}: ${data.get(key) || 'Not provided'}`).join('\\n');
-    const mailto = `mailto:futurefusioninfotech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    if (success) {
-      success.textContent = 'Your email application will open with the enquiry details. Please send the email to complete your enquiry.';
-      success.style.display = 'block';
-    }
-    window.location.href = mailto;
-  });
-}
-
-connectMailForm('contactForm', 'formSuccess', 'Website Enquiry - Future Fusion Info Tech', [
-  ['Name', 'name'], ['Phone', 'phone'], ['Email', 'email'],
-  ['Service / Interest', 'serviceSelect'], ['Message', 'message']
-]);
-
-connectMailForm('businessEnquiryForm', 'businessFormSuccess', 'Business Opportunity Enquiry - Future Fusion Info Tech', [
-  ['Name', 'name'], ['Email', 'email'], ['Contact Number', 'phone'],
-  ['Business Opportunity', 'opportunityType'], ['Preferred Involvement', 'participationType'],
-  ['Current Designation', 'currentRole'], ['Current Work / Industry', 'workArea'],
-  ['Technical Knowledge', 'technicalLevel'], ['Additional Details', 'details']
-]);
 
 // Active Navigation Highlight on Scroll
 const sections = document.querySelectorAll('section[id]');
