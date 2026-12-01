@@ -1236,8 +1236,9 @@ section {
 }
 
 @media (max-width: 768px) {
-    .logo-image {
-        width: 190px;
+      .logo-image {
+        width: 125px;
+        height: 42px;
     }
   .topbar {
     display: none;
