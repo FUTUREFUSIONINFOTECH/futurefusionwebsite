@@ -47,6 +47,82 @@ filterButtons.forEach(button => {
 });
 
 
+// FormSubmit AJAX - No page redirect
+function connectFormSubmit(formId, successId) {
+    const form = document.getElementById(formId);
+    const success = document.getElementById(successId);
+
+    if (!form || !success) return;
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        if (!submitButton) return;
+
+        const originalButtonText = submitButton.textContent;
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending...';
+
+        success.style.display = 'block';
+        success.textContent = 'Sending your enquiry. Please wait...';
+
+        try {
+            const formData = Object.fromEntries(
+                new FormData(form).entries()
+            );
+
+            const response = await fetch(
+                'https://formsubmit.co/ajax/futurefusioninfotech@gmail.com',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (
+                !response.ok ||
+                String(result.success).toLowerCase() !== 'true'
+            ) {
+                throw new Error(
+                    result.message || 'Unable to submit your enquiry.'
+                );
+            }
+
+            success.textContent =
+                'Thank you! Your enquiry has been submitted successfully. We will contact you shortly.';
+
+            form.reset();
+
+        } catch (error) {
+            console.error('Form submission error:', error);
+
+            success.textContent =
+                'Sorry! Unable to submit your enquiry. Please try again or contact us by email.';
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+        }
+    });
+}
+
+// Contact Us Form
+connectFormSubmit('contactForm', 'formSuccess');
+
+// Business Opportunity Form
+connectFormSubmit('businessEnquiryForm', 'businessFormSuccess');
+
 
 // Active Navigation Highlight on Scroll
 const sections = document.querySelectorAll('section[id]');
