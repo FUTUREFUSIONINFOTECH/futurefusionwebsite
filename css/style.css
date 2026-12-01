@@ -214,6 +214,13 @@ header {
   display: flex;
   flex-direction: column;
 }
+.logo-image {
+    width: 260px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
 
 .brand-name {
   font-size: 1.35rem;
@@ -1247,6 +1254,9 @@ section {
 }
 
 @media (max-width: 768px) {
+    .logo-image {
+        width: 190px;
+    }
   .topbar {
     display: none;
   }
