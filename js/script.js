@@ -20,7 +20,7 @@ document.querySelectorAll('.read-more[data-service]').forEach(btn => {
         const serviceName = btn.getAttribute('data-service');
         const selectEl = document.getElementById('serviceSelect');
 
-        if (selectEl && serviceName) {
+        if (selectEl) {
             selectEl.value = serviceName;
         }
     });
@@ -32,15 +32,18 @@ const showcaseItems = document.querySelectorAll('.showcase-item');
 
 filterButtons.forEach(button => {
     button.addEventListener('click', () => {
-        filterButtons.forEach(btn => btn.classList.remove('active'));
+        filterButtons.forEach(btn =>
+            btn.classList.remove('active')
+        );
+
         button.classList.add('active');
 
-        const filterValue = button.getAttribute('data-filter');
+        const filterValue = button.dataset.filter;
 
         showcaseItems.forEach(item => {
             if (
                 filterValue === 'all' ||
-                item.getAttribute('data-category') === filterValue
+                item.dataset.category === filterValue
             ) {
                 item.style.display = 'block';
             } else {
@@ -50,33 +53,102 @@ filterButtons.forEach(button => {
     });
 });
 
-// Show loading text before normal POST submit
-function attachSubmitLoader(formId) {
+// FormSubmit AJAX
+function connectFormSubmit(formId, messageId) {
+
     const form = document.getElementById(formId);
+    const messageBox = document.getElementById(messageId);
 
-    if (!form) return;
+    if (!form || !messageBox) return;
 
-    form.addEventListener('submit', () => {
-        const submitButton = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async function (e) {
 
-        if (submitButton) {
-            submitButton.disabled = true;
-            submitButton.innerHTML =
-                'Sending... <i class="fas fa-spinner fa-spin"></i>';
+        e.preventDefault();
+
+        const button = form.querySelector('button[type="submit"]');
+        const originalText = button.innerHTML;
+
+        button.disabled = true;
+        button.innerHTML =
+            'Sending... <i class="fas fa-spinner fa-spin"></i>';
+
+        messageBox.className = 'form-message info';
+        messageBox.style.display = 'block';
+        messageBox.innerHTML =
+            'Submitting your enquiry. Please wait...';
+
+        try {
+
+            const formData = new FormData(form);
+
+            const response = await fetch(
+                'https://formsubmit.co/ajax/futurefusioninfotech@gmail.com',
+                {
+                    method: 'POST',
+                    body: formData
+                }
+            );
+
+            const result = await response.json();
+
+            if (
+                response.ok &&
+                (result.success === true ||
+                 result.success === 'true')
+            ) {
+
+                messageBox.className = 'form-message success';
+
+                messageBox.innerHTML =
+                    '✅ Thank you! Your enquiry has been submitted successfully. We will contact you shortly.';
+
+                form.reset();
+
+            } else {
+
+                throw new Error(
+                    result.message || 'Submission failed'
+                );
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            messageBox.className = 'form-message error';
+
+            messageBox.innerHTML =
+                '❌ Sorry! Unable to submit your enquiry. Please try again later or contact us directly by email.';
+
+        } finally {
+
+            button.disabled = false;
+            button.innerHTML = originalText;
         }
     });
 }
 
-attachSubmitLoader('contactForm');
-attachSubmitLoader('businessEnquiryForm');
+// Contact Form
+connectFormSubmit(
+    'contactForm',
+    'formSuccess'
+);
 
-// Active Navigation Highlight on Scroll
+// Business Enquiry Form
+connectFormSubmit(
+    'businessEnquiryForm',
+    'businessFormSuccess'
+);
+
+// Active Menu Highlight
 const sections = document.querySelectorAll('section[id]');
 
 window.addEventListener('scroll', () => {
+
     const scrollY = window.pageYOffset;
 
     sections.forEach(current => {
+
         const sectionHeight = current.offsetHeight;
         const sectionTop = current.offsetTop - 110;
         const sectionId = current.getAttribute('id');
@@ -85,15 +157,15 @@ window.addEventListener('scroll', () => {
             `.nav-links a[href*="${sectionId}"]`
         );
 
-        if (navLink) {
-            if (
-                scrollY > sectionTop &&
-                scrollY <= sectionTop + sectionHeight
-            ) {
-                navLink.classList.add('active');
-            } else {
-                navLink.classList.remove('active');
-            }
+        if (!navLink) return;
+
+        if (
+            scrollY > sectionTop &&
+            scrollY <= sectionTop + sectionHeight
+        ) {
+            navLink.classList.add('active');
+        } else {
+            navLink.classList.remove('active');
         }
     });
 });
