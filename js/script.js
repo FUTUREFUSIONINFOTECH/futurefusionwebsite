@@ -97,3 +97,14 @@ window.addEventListener('scroll', () => {
         }
     });
 });
+window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('success') === 'true') {
+        const msg = document.getElementById('successMessage');
+
+        if (msg) {
+            msg.style.display = 'block';
+        }
+    }
+});
