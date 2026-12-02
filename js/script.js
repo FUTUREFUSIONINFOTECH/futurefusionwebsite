@@ -20,7 +20,7 @@ document.querySelectorAll('.read-more[data-service]').forEach(btn => {
         const serviceName = btn.getAttribute('data-service');
         const selectEl = document.getElementById('serviceSelect');
 
-        if (selectEl) {
+        if (selectEl && serviceName) {
             selectEl.value = serviceName;
         }
     });
@@ -32,18 +32,15 @@ const showcaseItems = document.querySelectorAll('.showcase-item');
 
 filterButtons.forEach(button => {
     button.addEventListener('click', () => {
-        filterButtons.forEach(btn =>
-            btn.classList.remove('active')
-        );
-
+        filterButtons.forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
 
-        const filterValue = button.dataset.filter;
+        const filterValue = button.getAttribute('data-filter');
 
         showcaseItems.forEach(item => {
             if (
                 filterValue === 'all' ||
-                item.dataset.category === filterValue
+                item.getAttribute('data-category') === filterValue
             ) {
                 item.style.display = 'block';
             } else {
@@ -53,17 +50,33 @@ filterButtons.forEach(button => {
     });
 });
 
+// Show loading text before normal POST submit
+function attachSubmitLoader(formId) {
+    const form = document.getElementById(formId);
 
+    if (!form) return;
 
-// Active Menu Highlight
+    form.addEventListener('submit', () => {
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.innerHTML =
+                'Sending... <i class="fas fa-spinner fa-spin"></i>';
+        }
+    });
+}
+
+attachSubmitLoader('contactForm');
+attachSubmitLoader('businessEnquiryForm');
+
+// Active Navigation Highlight on Scroll
 const sections = document.querySelectorAll('section[id]');
 
 window.addEventListener('scroll', () => {
-
     const scrollY = window.pageYOffset;
 
     sections.forEach(current => {
-
         const sectionHeight = current.offsetHeight;
         const sectionTop = current.offsetTop - 110;
         const sectionId = current.getAttribute('id');
@@ -72,15 +85,15 @@ window.addEventListener('scroll', () => {
             `.nav-links a[href*="${sectionId}"]`
         );
 
-        if (!navLink) return;
-
-        if (
-            scrollY > sectionTop &&
-            scrollY <= sectionTop + sectionHeight
-        ) {
-            navLink.classList.add('active');
-        } else {
-            navLink.classList.remove('active');
+        if (navLink) {
+            if (
+                scrollY > sectionTop &&
+                scrollY <= sectionTop + sectionHeight
+            ) {
+                navLink.classList.add('active');
+            } else {
+                navLink.classList.remove('active');
+            }
         }
     });
 });
